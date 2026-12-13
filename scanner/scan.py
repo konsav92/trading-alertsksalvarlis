@@ -94,7 +94,7 @@ def download_all(syms):
     for k in range(0, len(syms), 150):
         chunk = syms[k:k + 150]
         try:
-            df = yf.download(chunk, period='1y', interval='1d', group_by='ticker', threads=True,
+            df = yf.download(chunk, period='2y', interval='1d', group_by='ticker', threads=True,
                              progress=False, auto_adjust=False)
         except Exception as e:
             print('download error', e)
@@ -417,7 +417,7 @@ def grade(sym, cls, a, dv_usd, frac, earn):
                 continue  # ποτέ κράτηση μέσα από earnings
             earn_txt = f'earnings: {d.strftime("%d/%m")}' if d else 'earnings: κανένα σε 3 μήνες'
         out.append({
-            'grade': g, 'side': side, 'sym': sym, 'cls': cls, 'last': last, 'entry': entry,
+            'routine': 'trade1', 'extra': '', 'grade': g, 'side': side, 'sym': sym, 'cls': cls, 'last': last, 'entry': entry,
             'sl': sl, 'tp': tp, 'cost_r': cr, 'net_rr': net_rr, 'fails': fails,
             'pats': '; '.join(pats) or '-', 'conv': a['conv'], 'bull': a['bull'], 'rsi': a['rsi'],
             'volx': volx, 'ext': a['ext'], 'frac': frac, 'earn': earn_txt, 'atrp': a['atrp'],
@@ -441,112 +441,6 @@ def notify(title, body, prio=4, tags=None):
         print('ntfy error', e)
 
 
-# ---------------------------------------------------------------- κύριο
-def main():
-    os.makedirs(STATE, exist_ok=True)
-    scope = os.environ.get('SCOPE', 'all')
-    if scope == 'crypto':
-        syms = list(GROUPS['crypto'])
-    else:
-        syms = [s for g in GROUPS.values() for s in g]
-        syms += screeners()
-    syms = list(dict.fromkeys(syms))
-
-    data = download_all(syms)
-
-    def work(s):
-        d = data.get(s)
-        if not d:
-            return s, None
-        try:
-            return s, (d, analyse(d['bars']))
-        except Exception as e:
-            print('analyse error', s, e)
-            return s, None
-
-    res = [work(s) for s in syms]
-    ok = [(s, r) for s, r in res if r]
-    fails = [s for s, r in res if not r]
-    earn = load_earnings() if scope != 'crypto' else None
-
-    sigs = []
-    for s, (d, a) in ok:
-        cls = asset_class(s)
-        dv = a['last'] * a['avgv'] * usd_factor(d['cur'])
-        frac = session_fraction(cls, a['last_ts'])
-        sigs += grade(s, cls, a, dv, frac, earn)
-
-    # αποφυγή διπλών ειδοποιήσεων: μία ανά ημέρα/σύμβολο/κατεύθυνση (ξανά μόνο αν B→A)
-    npath = os.path.join(STATE, 'notified.json')
-    seen = json.load(open(npath)) if os.path.exists(npath) else {}
-    today = NOW.astimezone(ATH).strftime('%Y-%m-%d')
-    seen = {k: v for k, v in seen.items() if k[:10] >= (NOW - dt.timedelta(days=10)).strftime('%Y-%m-%d')}
-    new = []
-    for sg in sorted(sigs, key=lambda x: (x['grade'], -x['net_rr'])):
-        key = f"{today}|{sg['sym']}|{sg['side']}"
-        if key in seen and not (seen[key] == 'B' and sg['grade'] == 'A'):
-            continue
-        seen[key] = sg['grade']
-        new.append(sg)
-
-    log = os.path.join(STATE, 'signals.csv')
-    first = not os.path.exists(log)
-    with open(log, 'a', newline='', encoding='utf-8') as f:
-        w = csv.writer(f)
-        if first:
-            w.writerow(['time_athens', 'grade', 'side', 'symbol', 'class', 'last', 'entry', 'sl', 'tp',
-                        'net_rr', 'cost_r', 'bull6', 'rsi', 'volx', 'patterns', 'missing', 'earnings'])
-        for sg in new:
-            w.writerow([NOW.astimezone(ATH).strftime('%Y-%m-%d %H:%M'), sg['grade'], sg['side'],
-                        sg['sym'], sg['cls'], fmt(sg['last']), fmt(sg['entry']), fmt(sg['sl']),
-                        fmt(sg['tp']), f"{sg['net_rr']:.2f}", f"{sg['cost_r']:.2f}", sg['bull'],
-                        f"{sg['rsi']:.0f}", '' if sg['volx'] is None else f"{sg['volx']:.1f}",
-                        sg['pats'], ','.join(sg['fails']), sg['earn']])
-    json.dump(seen, open(npath, 'w'), ensure_ascii=False, indent=0)
-
-    cap = CONFIG.get('max_push_per_run', 5)
-    push = [x for x in new if x['grade'] == 'A' or CONFIG.get('push_b', False)]
-    rest = [x for x in new if x not in push[:cap]]
-    new_push = push[:cap]
-    if rest:
-        notify(f'trade1: +{len(rest)} ακόμα σήματα (B ή επιπλέον A)',
-               ', '.join(f"{x['grade']} {x['side']} {x['sym']}" for x in rest[:40]), prio=2)
-    for sg in new_push:
-        arrow ='LONG' if sg['side'] == 'long' else 'SHORT'
-        intraday = sg['frac'] is not None and sg['frac'] < 1
-        conv = sg['bull'] if sg['side'] == 'long' else 6 - sg['bull']
-        vol_txt = 'n/a' if sg['volx'] is None else f"{sg['volx']:.1f}x"
-        body = (
-            f"Τιμή {fmt(sg['last'])} | Limit {fmt(sg['entry'])} | SL {fmt(sg['sl'])} | TP {fmt(sg['tp'])}\n"
-            f"Καθαρό R:R {sg['net_rr']:.1f} | Κόστος {sg['cost_r']:.2f}R\n"
-            f"Pattern: {sg['pats']}\n"
-            f"Σύγκλιση {conv}/6: {sg['conv']}\n"
-            f"RSI14 {sg['rsi']:.0f} | Όγκος {vol_txt}"
-            f" | Ext {sg['ext']:.1f} ATR | {sg['earn']}\n"
-            + (f"Λείπει: {', '.join(sg['fails'])} (μισό ρίσκο)\n" if sg['grade'] == 'B' else '')
-            + ("Ενδοσυνεδριακό: θέλει επιβεβαίωση στο κλείσιμο.\n" if intraday else '')
-            + "Γράψε «trade1 " + sg['sym'] + "» στο Claude για έλεγχο ειδήσεων/γεγονότων.")
-        notify(f"{sg['grade']} {arrow} {sg['sym']} (trade1)", body,
-               prio=5 if sg['grade'] == 'A' else 3, tags=['chart_with_upwards_trend'
-                                                          if sg['side'] == 'long' else
-                                                          'chart_with_downwards_trend'])
-
-    ath = NOW.astimezone(ATH)
-    summary = (f"{ath:%d/%m %H:%M} | {scope} | σύμβολα {len(syms)}, ΟΚ {len(ok)}, αποτυχίες {len(fails)} "
-               f"| σήματα {len(sigs)}, νέα {len(new)}")
-    print(summary)
-    if fails:
-        print('FAILS:', ' '.join(fails[:80]))
-    open(os.path.join(STATE, 'last_run.txt'), 'w', encoding='utf-8').write(
-        summary + '\n' + ('FAILS: ' + ' '.join(fails) if fails else '') + '\n')
-
-    if os.environ.get('HEARTBEAT') == '1':
-        notify('Σαρωτής trade1: λειτουργεί', summary, prio=2, tags=['white_check_mark'])
-    if len(ok) < 0.5 * len(syms):
-        notify('Σαρωτής trade1: πρόβλημα δεδομένων',
-               f'Μόνο {len(ok)}/{len(syms)} σύμβολα κατέβηκαν. Μάλλον μπλοκάρισμα Yahoo.', prio=3,
-               tags=['warning'])
-
-
 if __name__ == '__main__':
-    main()
+    import run
+    run.main()

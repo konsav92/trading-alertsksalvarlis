@@ -44,7 +44,7 @@ jobs:
         run: |
           # Ειδοποίηση «λειτουργεί» μία φορά τη μέρα (06:00–06:04 UTC = 08:00 Ελλάδας)
           if [ "$(date -u +%H)" = "06" ] && [ "$(date -u +%M)" -lt "05" ] && [ -n "${{ github.event.schedule }}" ]; then export HEARTBEAT=1; fi
-          python scanner/scan.py
+          python scanner/run.py
       - name: Save state
         run: |
           git config user.name "trade1-scanner"
