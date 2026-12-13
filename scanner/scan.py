@@ -430,7 +430,10 @@ def fmt(x):
 
 
 def notify(title, body, prio=4, tags=None):
-    topic = CONFIG['ntfy_topic']
+    topic = os.environ.get('NTFY_TOPIC', '').strip()
+    if not topic:
+        print('NTFY_TOPIC λείπει: καμία ειδοποίηση')
+        return
     try:
         requests.post('https://ntfy.sh/', timeout=15, json={
             'topic': topic, 'title': title, 'message': body, 'priority': prio, 'tags': tags or []})

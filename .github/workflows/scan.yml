@@ -2,10 +2,11 @@ name: trade1 scan
 
 on:
   schedule:
-    # Ώρες σε UTC. Καθημερινές κάθε ώρα 06:05–21:05 UTC (08:05–23:05 Ελλάδας το χειμώνα). ~1.100 λεπτά/μήνα από τα 2.000 δωρεάν
-    - cron: '5 6-21 * * 1-5'
-    # Σαββατοκύριακο: μόνο crypto, κάθε 3 ώρες
-    - cron: '20 */3 * * 0,6'
+    # Δημόσιο repository: απεριόριστα λεπτά. Κάθε 5' (το ελάχιστο του GitHub), όλο το 24ωρο.
+    # Καθημερινές: όλο το σύμπαν (Τόκιο, Ευρώπη, ΗΠΑ, FX, crypto)
+    - cron: '*/5 * * * 1-5'
+    # Σαββατοκύριακο: μόνο crypto
+    - cron: '*/5 * * * 0,6'
   workflow_dispatch:
     inputs:
       scope:
@@ -20,7 +21,7 @@ permissions:
 
 concurrency:
   group: scan
-  cancel-in-progress: false
+  cancel-in-progress: false  # αν ένα τρέξιμο αργήσει, το επόμενο περιμένει
 
 jobs:
   scan:
@@ -36,11 +37,13 @@ jobs:
       - name: Scan
         env:
           AV_KEY: ${{ secrets.AV_KEY }}
-          SCOPE: ${{ github.event.inputs.scope || (github.event.schedule == '20 */3 * * 0,6' && 'crypto') || 'all' }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          SCOPE: ${{ github.event.inputs.scope || (github.event.schedule == '*/5 * * * 0,6' && 'crypto') || 'all' }}
           # Ειδοποίηση «λειτουργεί» μία φορά τη μέρα (πρώτο τρέξιμο 06:05 UTC) ή χειροκίνητα
           HEARTBEAT: ${{ github.event.inputs.heartbeat || '' }}
         run: |
-          if [ "$(date -u +%H%M)" -lt "0630" ] && [ "${{ github.event.schedule }}" = "5 6-21 * * 1-5" ]; then export HEARTBEAT=1; fi
+          # Ειδοποίηση «λειτουργεί» μία φορά τη μέρα (06:00–06:04 UTC = 08:00 Ελλάδας)
+          if [ "$(date -u +%H)" = "06" ] && [ "$(date -u +%M)" -lt "05" ] && [ -n "${{ github.event.schedule }}" ]; then export HEARTBEAT=1; fi
           python scanner/scan.py
       - name: Save state
         run: |
