@@ -167,7 +167,13 @@ def main():
         print('FAILS:', ' '.join(fails[:80]))
     open(os.path.join(S.STATE, 'last_run.txt'), 'w', encoding='utf-8').write(
         summary + '\n' + ('FAILS: ' + ' '.join(fails) if fails else '') + '\n')
-    if os.environ.get('HEARTBEAT') == '1':
+    hb_path = os.path.join(S.STATE, 'heartbeat.txt')
+    hb_last = open(hb_path).read().strip() if os.path.exists(hb_path) else ''
+    morning = os.environ.get('SCHEDULED') == '1' and ath.hour >= S.CONFIG.get('heartbeat_hour', 7) \
+        and hb_last != today
+    if morning:
+        open(hb_path, 'w').write(today)
+    if os.environ.get('HEARTBEAT') == '1' or morning:
         S.notify('Σαρωτής trade1/2/3: λειτουργεί', summary, prio=2, tags=['white_check_mark'])
     if len(an) < 0.5 * len(syms):
         S.notify('Σαρωτής: πρόβλημα δεδομένων',

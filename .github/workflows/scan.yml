@@ -39,11 +39,10 @@ jobs:
           AV_KEY: ${{ secrets.AV_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           SCOPE: ${{ github.event.inputs.scope || (github.event.schedule == '*/5 * * * 0,6' && 'crypto') || 'all' }}
-          # Ειδοποίηση «λειτουργεί» μία φορά τη μέρα (πρώτο τρέξιμο 06:05 UTC) ή χειροκίνητα
           HEARTBEAT: ${{ github.event.inputs.heartbeat || '' }}
+          # «λειτουργεί» στο πρώτο αυτόματο τρέξιμο μετά τις 07:00 ώρα Ελλάδας, μία φορά τη μέρα
+          SCHEDULED: ${{ github.event_name == 'schedule' && '1' || '' }}
         run: |
-          # Ειδοποίηση «λειτουργεί» μία φορά τη μέρα (06:00–06:04 UTC = 08:00 Ελλάδας)
-          if [ "$(date -u +%H)" = "06" ] && [ "$(date -u +%M)" -lt "05" ] && [ -n "${{ github.event.schedule }}" ]; then export HEARTBEAT=1; fi
           python scanner/run.py
       - name: Save state
         run: |

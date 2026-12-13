@@ -2,5 +2,6 @@
   "hold_nights": 4,
   "max_push_per_run": 5,
   "push_b": false,
-  "max_trade2_per_day": 6
+  "max_trade2_per_day": 6,
+  "heartbeat_hour": 7
 }
