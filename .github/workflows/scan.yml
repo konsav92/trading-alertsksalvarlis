@@ -2,8 +2,8 @@ name: trade1 scan
 
 on:
   schedule:
-    # Ώρες σε UTC. Καθημερινές κάθε 30' 06:00–21:30 UTC (08:00–23:30 Ελλάδας το χειμώνα)
-    - cron: '5,35 6-21 * * 1-5'
+    # Ώρες σε UTC. Καθημερινές κάθε ώρα 06:05–21:05 UTC (08:05–23:05 Ελλάδας το χειμώνα). ~1.100 λεπτά/μήνα από τα 2.000 δωρεάν
+    - cron: '5 6-21 * * 1-5'
     # Σαββατοκύριακο: μόνο crypto, κάθε 3 ώρες
     - cron: '20 */3 * * 0,6'
   workflow_dispatch:
@@ -40,7 +40,7 @@ jobs:
           # Ειδοποίηση «λειτουργεί» μία φορά τη μέρα (πρώτο τρέξιμο 06:05 UTC) ή χειροκίνητα
           HEARTBEAT: ${{ github.event.inputs.heartbeat || '' }}
         run: |
-          if [ "$(date -u +%H%M)" -lt "0630" ] && [ "${{ github.event.schedule }}" = "5,35 6-21 * * 1-5" ]; then export HEARTBEAT=1; fi
+          if [ "$(date -u +%H%M)" -lt "0630" ] && [ "${{ github.event.schedule }}" = "5 6-21 * * 1-5" ]; then export HEARTBEAT=1; fi
           python scanner/scan.py
       - name: Save state
         run: |
