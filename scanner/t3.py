@@ -86,8 +86,9 @@ def evaluate(sym, cls, d, a, bench, earn):
     # (3) φρέσκο ημερήσιο pattern στην κατεύθυνση της τάσης
     lv = a['bull_lv'] if w_up else a['bear_lv']
     if lv is not None:
-        pats = [p for p in a['pats'] if (('ΚΑΤΩ' not in p and 'BD20' not in p and 'top' not in p)
-                                         if w_up else ('ΚΑΤΩ' in p or 'BD20' in p or 'top' in p))]
+        # μόνο «μεγάλα» patterns (double top/bottom, τρίγωνα, σφήνες, ορθογώνια), όχι σκέτο BO20/BD20
+        pats = [p for p in a['pats'] if 'BO20' not in p and 'BD20' not in p and
+                (('ΚΑΤΩ' not in p and 'top' not in p) if w_up else ('ΚΑΤΩ' in p or 'top' in p))]
         if pats:
             setups.append(('pattern: ' + '; '.join(pats), True, None))
     if not setups:
