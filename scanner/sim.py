@@ -36,6 +36,8 @@ def simulate(routine, side, entry, sl, tp, cost_r, sig_price, future):
             return {'status': 'unfilled' if len(future) >= 3 else 'open', 'r': 0.0 if len(future) >= 3 else None,
                     'bars': 0}
         entry_eff = fill
+    if sgn * (entry_eff - sl) <= 0:  # άνοιξε πέρα από το SL: η εντολή δεν θα στεκόταν
+        return {'status': 'unfilled', 'r': 0.0, 'bars': 0}
     R = lambda px: sgn * (px - entry_eff) / risk  # noqa: E731
     bars = future[i:]
     if routine == 'trade1':
