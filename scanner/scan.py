@@ -502,11 +502,13 @@ def main():
     json.dump(seen, open(npath, 'w'), ensure_ascii=False, indent=0)
 
     cap = CONFIG.get('max_push_per_run', 5)
-    if len(new) > cap:
-        rest = new[cap:]
-        notify(f'trade1: +{len(rest)} ακόμα σήματα',
+    push = [x for x in new if x['grade'] == 'A' or CONFIG.get('push_b', False)]
+    rest = [x for x in new if x not in push[:cap]]
+    new_push = push[:cap]
+    if rest:
+        notify(f'trade1: +{len(rest)} ακόμα σήματα (B ή επιπλέον A)',
                ', '.join(f"{x['grade']} {x['side']} {x['sym']}" for x in rest[:40]), prio=2)
-    for sg in new[:cap]:
+    for sg in new_push:
         arrow ='LONG' if sg['side'] == 'long' else 'SHORT'
         intraday = sg['frac'] is not None and sg['frac'] < 1
         conv = sg['bull'] if sg['side'] == 'long' else 6 - sg['bull']

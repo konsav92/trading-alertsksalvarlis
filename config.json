@@ -1,4 +1,6 @@
 {
   "ntfy_topic": "kostas-t1-d91b0d3048e1",
-  "hold_nights": 4
+  "hold_nights": 4,
+  "max_push_per_run": 5,
+  "push_b": false
 }
