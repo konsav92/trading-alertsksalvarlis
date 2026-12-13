@@ -146,14 +146,15 @@ def main():
     # ειδοποιήσεις: κάθε A ξεχωριστά (trade2 και B αν push_b), τα υπόλοιπα σε μία σύνοψη
     cap = S.CONFIG.get('max_push_per_run', 5)
     push = [x for x in new if x['grade'] == 'A' or S.CONFIG.get('push_b', False)][:cap]
-    rest = [x for x in new if x not in push]
+    # τα B δεν στέλνονται (μόνο καταγραφή στο signals.csv)· σύνοψη μόνο για A πέρα από το όριο
+    rest = [x for x in new if x not in push and x['grade'] == 'A']
     for sg in push:
         arrow = 'LONG' if sg['side'] == 'long' else 'SHORT'
         S.notify(f"{sg['routine']} · {sg['grade']} {arrow} {sg.get('display', sg['sym'])}", body_of(sg),
                  prio=5 if sg['grade'] == 'A' else 3,
                  tags=['chart_with_upwards_trend' if sg['side'] == 'long' else 'chart_with_downwards_trend'])
     if rest:
-        S.notify(f'+{len(rest)} ακόμα σήματα (κυρίως B)',
+        S.notify(f'+{len(rest)} ακόμα A',
                  '\n'.join(f"{x['routine']} · {x['grade']} {x['side']} {x.get('display', x['sym'])} "
                            f"(R:R {x['net_rr']:.1f})" for x in rest[:30]), prio=2)
 
