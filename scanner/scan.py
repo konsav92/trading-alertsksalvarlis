@@ -440,14 +440,15 @@ def fmt(x):
     return f'{x:,.2f}' if x >= 100 else f'{x:.4g}' if x >= 1 else f'{x:.5g}'
 
 
-def notify(title, body, prio=4, tags=None):
+def notify(title, body, prio=4, tags=None, actions=None):
     topic = os.environ.get('NTFY_TOPIC', '').strip()
     if not topic:
         print('NTFY_TOPIC λείπει: καμία ειδοποίηση')
         return
     try:
         requests.post('https://ntfy.sh/', timeout=15, json={
-            'topic': topic, 'title': title, 'message': body, 'priority': prio, 'tags': tags or []})
+            'topic': topic, 'title': title, 'message': body, 'priority': prio, 'tags': tags or [],
+            'actions': actions or []})
     except Exception as e:
         print('ntfy error', e)
 

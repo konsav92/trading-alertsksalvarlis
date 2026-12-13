@@ -15,6 +15,9 @@ on:
       heartbeat:
         description: '1 = στείλε και ειδοποίηση λειτουργίας'
         default: '1'
+      test:
+        description: '1 = στείλε δοκιμαστική ειδοποίηση με το καλύτερο τρέχον σήμα'
+        default: '0'
 
 permissions:
   contents: write
@@ -40,6 +43,7 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           SCOPE: ${{ github.event.inputs.scope || (github.event.schedule == '*/5 * * * 0,6' && 'crypto') || 'all' }}
           HEARTBEAT: ${{ github.event.inputs.heartbeat || '' }}
+          TEST_ALERT: ${{ github.event.inputs.test || '' }}
           # «λειτουργεί» στο πρώτο αυτόματο τρέξιμο μετά τις 07:00 ώρα Ελλάδας, μία φορά τη μέρα
           SCHEDULED: ${{ github.event_name == 'schedule' && '1' || '' }}
         run: |

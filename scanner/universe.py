@@ -64,3 +64,38 @@ def asset_class(sym):
         if sym in lst:
             return g
     return 'stock'  # σύμβολα από τους screeners είναι μετοχές ΗΠΑ
+
+
+# ---------------------------------------------------------------- eToro
+# Επαληθευμένο στις 13/12/2026 με τη λίστα οργάνων του eToro (instrumentsmetadata).
+ETORO_SPECIAL = {
+    'ES=F': 'SPX500', 'NQ=F': 'NSDQ100', 'YM=F': 'DJ30', 'RTY=F': 'US2000', '^GDAXI': 'GER40',
+    '^FTSE': 'UK100', '^FCHI': 'FRA40', '^STOXX50E': 'EUSTX50', '^N225': 'JPN225', '^HSI': 'HKG50',
+    'GC=F': 'GOLD', 'SI=F': 'SILVER', 'PL=F': 'PLATINUM', 'CL=F': 'OIL', 'BZ=F': 'EuroOIL',
+    'NG=F': 'NATGAS', 'SHIB-USD': 'SHIBxM', 'GOLD': 'B',
+    'ADI': 'ADI.US', 'BP': 'BP.US', 'BSX': 'BSX.US', 'CLF': 'CLF.US', 'JD': 'JD.US', 'UL': 'UL.US',
+}
+# Δεν υπάρχουν στο eToro: τα σήματά τους δεν στέλνονται
+NOT_ON_ETORO = {'HG=F', 'BK', 'MMC', 'ROG.SW', '3863.T', '4272.T', '4631.T', '5232.T', '5541.T',
+                '5703.T', '5707.T', '6594.T', '7003.T', '^TNX', 'DX-Y.NYB'}
+
+
+def etoro_symbol(sym):
+    import re
+    if sym in NOT_ON_ETORO:
+        return None
+    if sym in ETORO_SPECIAL:
+        return ETORO_SPECIAL[sym]
+    if sym.endswith('-USD'):
+        return re.sub(r'\d+$', '', sym[:-4])
+    if sym.endswith('=X'):
+        return sym[:-2]
+    s = sym.replace('.AS', '.NV').replace('.SW', '.ZU')
+    if '.' not in s:
+        s = s.replace('-', '.')
+    return s.upper()
+
+
+def etoro_url(sym):
+    e = etoro_symbol(sym)
+    return f'https://www.etoro.com/markets/{e.lower()}' if e else None

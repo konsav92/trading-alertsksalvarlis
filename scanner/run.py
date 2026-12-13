@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import scan as S  # noqa: E402
 import t2  # noqa: E402
 import t3  # noqa: E402
-from universe import GROUPS, asset_class  # noqa: E402
+from universe import GROUPS, asset_class, etoro_symbol, etoro_url  # noqa: E402
 
 LABEL = {'trade1': 'trade1 · swing < 1 εβδομάδα',
          'trade2': 'trade2 · intraday, κλείσιμο ίδια μέρα',
@@ -113,6 +113,9 @@ def main():
     t2_today = sum(1 for k in seen if k.startswith(today) and '|trade2|' in k)
     new = []
     order = {'A': 0, 'B': 1}
+    sigs = [x for x in sigs if etoro_symbol(x['sym'])]
+    for x in sigs:
+        x['display'] = etoro_symbol(x['sym'])
     for sg in sorted(sigs, key=lambda x: (order[x['grade']], -x['net_rr'])):
         key = f"{today}|{sg['routine']}|{sg['sym']}|{sg['side']}"
         if key in seen and not (seen[key] == 'B' and sg['grade'] == 'A'):
@@ -148,11 +151,24 @@ def main():
     push = [x for x in new if x['grade'] == 'A' or S.CONFIG.get('push_b', False)][:cap]
     # τα B δεν στέλνονται (μόνο καταγραφή στο signals.csv)· σύνοψη μόνο για A πέρα από το όριο
     rest = [x for x in new if x not in push and x['grade'] == 'A']
-    for sg in push:
+    def send(sg, prefix=''):
         arrow = 'LONG' if sg['side'] == 'long' else 'SHORT'
-        S.notify(f"{sg['routine']} · {sg['grade']} {arrow} {sg.get('display', sg['sym'])}", body_of(sg),
+        url = etoro_url(sg['sym'])
+        S.notify(f"{prefix}{sg['routine']} · {sg['grade']} {arrow} {sg.get('display', sg['sym'])}", body_of(sg),
                  prio=5 if sg['grade'] == 'A' else 3,
-                 tags=['chart_with_upwards_trend' if sg['side'] == 'long' else 'chart_with_downwards_trend'])
+                 tags=['chart_with_upwards_trend' if sg['side'] == 'long' else 'chart_with_downwards_trend'],
+                 actions=[{'action': 'view', 'label': 'Άνοιγμα στο eToro', 'url': url, 'clear': False}]
+                 if url else None)
+
+    for sg in push:
+        send(sg)
+    if os.environ.get('TEST_ALERT') == '1':
+        pool = sorted(sigs, key=lambda x: (order[x['grade']], -x['net_rr']))
+        if pool:
+            send(pool[0], prefix='ΤΕΣΤ · ')
+        else:
+            S.notify('ΤΕΣΤ · κανένα σήμα αυτή τη στιγμή', 'Δοκιμή κουμπιού: ανοίγει το BTC στο eToro.', prio=3,
+                     actions=[{'action': 'view', 'label': 'Άνοιγμα στο eToro', 'url': etoro_url('BTC-USD')}])
     if rest:
         S.notify(f'+{len(rest)} ακόμα A',
                  '\n'.join(f"{x['routine']} · {x['grade']} {x['side']} {x.get('display', x['sym'])} "
