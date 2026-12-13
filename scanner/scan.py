@@ -110,6 +110,17 @@ def download_all(syms):
                     out[s] = {'bars': bars, 'cur': cur_of(s)}
             except Exception:
                 continue
+    # δεύτερη προσπάθεια, ένα-ένα, για όσα έλειψαν (η μαζική λήψη χάνει μερικά τυχαία)
+    for s in [x for x in syms if x not in out]:
+        try:
+            d = yf.download(s, period='2y', interval='1d', progress=False, auto_adjust=False,
+                            multi_level_index=False).dropna(subset=['Close', 'High', 'Low'])
+            bars = [{'t': idx.date(), 'h': float(r['High']), 'l': float(r['Low']),
+                     'c': float(r['Close']), 'v': float(r['Volume'] or 0)} for idx, r in d.iterrows()]
+            if len(bars) >= 60:
+                out[s] = {'bars': bars, 'cur': cur_of(s)}
+        except Exception:
+            continue
     return out
 
 
