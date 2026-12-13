@@ -1,2 +1,2 @@
-13/12 12:21 | crypto | σύμβολα 31, ΟΚ 31, αποτυχίες 0 | intraday 1 | σήματα 0, νέα: trade1 0, trade2 0, trade3 0
+13/12 12:23 | crypto | σύμβολα 31, ΟΚ 31, αποτυχίες 0 | intraday 1 | σήματα 0, νέα: trade1 0, trade2 0, trade3 0
 
