@@ -204,10 +204,14 @@ def analyse(b):
 
     pats, bull_lv, bear_lv = [], None, None
     # breakout / breakdown 20 ημερών
-    if last > h20:
+    prev = c[-2]
+    ph20 = max(x['h'] for x in b[-22:-2])
+    pl20 = min(x['l'] for x in b[-22:-2])
+    # Μόνο ΦΡΕΣΚΑ σπασίματα: το προηγούμενο κλείσιμο ήταν ακόμα μέσα από το επίπεδο
+    if last > h20 and prev <= ph20:
         pats.append(f'BO20 (πάνω από {h20:.5g})')
         bull_lv = h20
-    if last < l20:
+    if last < l20 and prev >= pl20:
         pats.append(f'BD20 (κάτω από {l20:.5g})')
         bear_lv = l20
     # double bottom / top (επιβεβαιωμένο)
@@ -215,7 +219,7 @@ def analyse(b):
         (i1, p1), (i2, p2) = PL[q - 1], PL[q]
         if abs(p1 - p2) / p2 < 0.015 and i2 - i1 >= 8 and min(x['l'] for x in b[i2:]) >= min(p1, p2) * 0.995:
             neck = max(x['h'] for x in b[i1:i2 + 1])
-            if last > neck:
+            if last > neck and prev <= neck:
                 pats.append(f'Double bottom επιβεβαιωμένο (neckline {neck:.5g})')
                 bull_lv = bull_lv or neck
             break
@@ -223,7 +227,7 @@ def analyse(b):
         (i1, p1), (i2, p2) = PH[q - 1], PH[q]
         if abs(p1 - p2) / p2 < 0.015 and i2 - i1 >= 8 and max(x['h'] for x in b[i2:]) <= max(p1, p2) * 1.005:
             neck = min(x['l'] for x in b[i1:i2 + 1])
-            if last < neck:
+            if last < neck and prev >= neck:
                 pats.append(f'Double top επιβεβαιωμένο (neckline {neck:.5g})')
                 bear_lv = bear_lv or neck
             break
@@ -248,10 +252,10 @@ def analyse(b):
         elif abs(sh) <= fl and abs(sl) <= fl:
             typ = 'Ορθογώνιο'
         if typ and up > dn:
-            if last > up:
+            if last > up and prev <= H[1](n - 2):
                 pats.append(f'{typ}: ΣΠΑΣΙΜΟ ΠΑΝΩ από {up:.5g}')
                 bull_lv = bull_lv or up
-            elif last < dn:
+            elif last < dn and prev >= L[1](n - 2):
                 pats.append(f'{typ}: ΣΠΑΣΙΜΟ ΚΑΤΩ από {dn:.5g}')
                 bear_lv = bear_lv or dn
 
@@ -357,8 +361,10 @@ def cost_r(sym, cls, entry, risk):
 def grade(sym, cls, a, dv_usd, frac, earn):
     """Φίλτρα A/B του trade1. Επιστρέφει dict ή None."""
     volx = None
-    if frac is not None and a['avgv'] > 0:
+    if frac is not None and a['avgv'] > 1000:
         volx = a['vol_today'] / frac / a['avgv']
+        if volx > 25:  # σφάλμα δεδομένων (π.χ. αλλαγή συμβολαίου futures)
+            volx = None
     out = []
     for side in ('long', 'short'):
         lv = a['bull_lv'] if side == 'long' else a['bear_lv']
