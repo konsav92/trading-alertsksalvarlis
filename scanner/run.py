@@ -174,7 +174,7 @@ def main():
     if morning:
         open(hb_path, 'w').write(today)
     if os.environ.get('HEARTBEAT') == '1' or morning:
-        S.notify('Σαρωτής trade1/2/3: λειτουργεί', summary, prio=2, tags=['white_check_mark'])
+        S.notify('Σαρωτής trade1/2/3: λειτουργεί', summary, prio=3, tags=['white_check_mark'])
     if len(an) < 0.5 * len(syms):
         S.notify('Σαρωτής: πρόβλημα δεδομένων',
                  f'Μόνο {len(an)}/{len(syms)} σύμβολα κατέβηκαν. Μάλλον μπλοκάρισμα Yahoo.', prio=3,
