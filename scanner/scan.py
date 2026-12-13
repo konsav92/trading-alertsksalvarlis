@@ -87,14 +87,14 @@ def cur_of(sym):
     return 'USD'
 
 
-def download_all(syms):
+def download_all(syms, period='2y'):
     """Μαζική λήψη ημερήσιων με yfinance (χειρίζεται cookies/crumb του Yahoo)."""
     import yfinance as yf
     out = {}
     for k in range(0, len(syms), 150):
         chunk = syms[k:k + 150]
         try:
-            df = yf.download(chunk, period='2y', interval='1d', group_by='ticker', threads=True,
+            df = yf.download(chunk, period=period, interval='1d', group_by='ticker', threads=True,
                              progress=False, auto_adjust=False)
         except Exception as e:
             print('download error', e)
@@ -103,7 +103,7 @@ def download_all(syms):
             try:
                 d = df[s] if len(chunk) > 1 else df
                 d = d.dropna(subset=['Close', 'High', 'Low'])
-                bars = [{'t': idx.date(), 'h': float(r['High']), 'l': float(r['Low']),
+                bars = [{'t': idx.date(), 'o': float(r['Open']) if r['Open'] == r['Open'] else None, 'h': float(r['High']), 'l': float(r['Low']),
                          'c': float(r['Close']), 'v': float(r['Volume'] or 0)}
                         for idx, r in d.iterrows()]
                 if len(bars) >= 60:
@@ -113,9 +113,9 @@ def download_all(syms):
     # δεύτερη προσπάθεια, ένα-ένα, για όσα έλειψαν (η μαζική λήψη χάνει μερικά τυχαία)
     for s in [x for x in syms if x not in out]:
         try:
-            d = yf.download(s, period='2y', interval='1d', progress=False, auto_adjust=False,
+            d = yf.download(s, period=period, interval='1d', progress=False, auto_adjust=False,
                             multi_level_index=False).dropna(subset=['Close', 'High', 'Low'])
-            bars = [{'t': idx.date(), 'h': float(r['High']), 'l': float(r['Low']),
+            bars = [{'t': idx.date(), 'o': float(r['Open']) if r['Open'] == r['Open'] else None, 'h': float(r['High']), 'l': float(r['Low']),
                      'c': float(r['Close']), 'v': float(r['Volume'] or 0)} for idx, r in d.iterrows()]
             if len(bars) >= 60:
                 out[s] = {'bars': bars, 'cur': cur_of(s)}
@@ -421,7 +421,7 @@ def grade(sym, cls, a, dv_usd, frac, earn):
             continue
         # earnings
         earn_txt = 'earnings: μη επαληθευμένο'
-        if earn is not None and cls in ('stock', 'etf'):
+        if earn is not None and cls in ('stock', 'etf', 'eu', 'jp'):
             d = earn.get(sym)
             today = NOW.astimezone(ATH).date()
             if d and 0 <= (d - today).days <= 7:

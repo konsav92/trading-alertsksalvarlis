@@ -119,7 +119,7 @@ def evaluate(sym, cls, d, a, bench, earn):
 
     earn_txt = 'earnings: μη επαληθευμένο'
     earn_ok = True
-    if earn is not None and cls in ('stock', 'etf'):
+    if earn is not None and cls in ('stock', 'etf', 'eu', 'jp'):
         ed = earn.get(sym)
         today = S.NOW.astimezone(S.ATH).date()
         if ed and 0 <= (ed - today).days <= 21:

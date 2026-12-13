@@ -7,15 +7,17 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import scan as S  # noqa: E402
+import events as EV  # noqa: E402
 import t2  # noqa: E402
 import t3  # noqa: E402
+import tracker  # noqa: E402
 from universe import GROUPS, asset_class, etoro_symbol, etoro_url  # noqa: E402
 
 LABEL = {'trade1': 'trade1 · swing < 1 εβδομάδα',
          'trade2': 'trade2 · intraday, κλείσιμο ίδια μέρα',
          'trade3': 'trade3 · position 1–4 εβδομάδες'}
 HEADER = ['time_athens', 'routine', 'grade', 'side', 'symbol', 'class', 'last', 'entry', 'sl', 'tp',
-          'net_rr', 'cost_r', 'bull6', 'rsi', 'volx', 'setup', 'missing', 'earnings']
+          'net_rr', 'cost_r', 'bull6', 'rsi', 'volx', 'setup', 'missing', 'earnings', 'yahoo', 'events']
 
 
 def body_of(sg):
@@ -64,7 +66,16 @@ def main():
         except Exception as e:
             print('analyse error', s, e)
     fails = [s for s in syms if s not in an]
-    earn = S.load_earnings() if scope != 'crypto' else None
+    earn = None
+    if scope != 'crypto':
+        eq = [s for s in an if asset_class(s) in ('stock', 'eu', 'jp')]
+        try:
+            earn = EV.load_earnings_yf(S.STATE, eq, now)
+        except Exception as e:
+            print('earnings yf error', e)
+        av = S.load_earnings()
+        if av:
+            earn = {**(earn or {}), **av}
 
     def bench_for(s, cls):
         ref = '^GDAXI' if cls == 'eu' else '^N225' if cls == 'jp' else 'SPY'
@@ -114,6 +125,17 @@ def main():
     new = []
     order = {'A': 0, 'B': 1}
     sigs = [x for x in sigs if etoro_symbol(x['sym'])]
+    # φίλτρο γεγονότων-ρίσκου
+    kept = []
+    for x in sigs:
+        block, note = EV.check(x['routine'], x['sym'], x['cls'], now)
+        if block:
+            continue
+        x['events'] = note
+        if note:
+            x['extra'] = (x.get('extra') + '\n' if x.get('extra') else '') + note
+        kept.append(x)
+    sigs = kept
     for x in sigs:
         x['display'] = etoro_symbol(x['sym'])
     for sg in sorted(sigs, key=lambda x: (order[x['grade']], -x['net_rr'])):
@@ -130,8 +152,8 @@ def main():
     log = os.path.join(S.STATE, 'signals.csv')
     if os.path.exists(log):
         with open(log, encoding='utf-8') as f:
-            if f.readline().strip().split(',')[:2] != HEADER[:2]:
-                os.rename(log, os.path.join(S.STATE, 'signals_trade1_2026-12-13.csv'))
+            if f.readline().strip().split(',') != HEADER:
+                os.rename(log, os.path.join(S.STATE, f"signals_old_{ath:%Y%m%d%H%M}.csv"))
     first = not os.path.exists(log)
     with open(log, 'a', newline='', encoding='utf-8') as f:
         w = csv.writer(f)
@@ -143,7 +165,7 @@ def main():
                         S.fmt(sg['sl']), S.fmt(sg['tp']), f"{sg['net_rr']:.2f}", f"{sg['cost_r']:.2f}",
                         '' if sg['bull'] is None else sg['bull'], f"{sg['rsi']:.0f}",
                         '' if sg['volx'] is None else f"{sg['volx']:.1f}", sg['pats'],
-                        ','.join(sg['fails']), sg['earn']])
+                        ','.join(sg['fails']), sg['earn'], sg['sym'], sg.get('events', '')])
     json.dump(seen, open(npath, 'w'), ensure_ascii=False, indent=0)
 
     # ειδοποιήσεις: κάθε A ξεχωριστά (trade2 και B αν push_b), τα υπόλοιπα σε μία σύνοψη
@@ -183,6 +205,22 @@ def main():
         print('FAILS:', ' '.join(fails[:80]))
     open(os.path.join(S.STATE, 'last_run.txt'), 'w', encoding='utf-8').write(
         summary + '\n' + ('FAILS: ' + ' '.join(fails) if fails else '') + '\n')
+    # εικονικά αποτελέσματα των σημάτων
+    try:
+        res = tracker.update(S.STATE, data, now, fetch_5m=t2.fetch_5m)
+    except Exception as e:
+        print('tracker error', e)
+        res = None
+    wk_path = os.path.join(S.STATE, 'weekly.txt')
+    wk_last = open(wk_path).read().strip() if os.path.exists(wk_path) else ''
+    if res is not None and ath.weekday() == 6 and ath.hour >= 10 and wk_last != today \
+            and os.environ.get('SCHEDULED') == '1':
+        open(wk_path, 'w').write(today)
+        since = (ath - dt.timedelta(days=7)).strftime('%Y-%m-%d')
+        S.notify('Εβδομαδιαία αναφορά σημάτων',
+                 'Τελευταίες 7 μέρες:\n' + tracker.summary(res, since) +
+                 '\n\nΑπό την αρχή:\n' + tracker.summary(res), prio=3, tags=['bar_chart'])
+
     hb_path = os.path.join(S.STATE, 'heartbeat.txt')
     hb_last = open(hb_path).read().strip() if os.path.exists(hb_path) else ''
     morning = os.environ.get('SCHEDULED') == '1' and ath.hour >= S.CONFIG.get('heartbeat_hour', 7) \
@@ -190,7 +228,9 @@ def main():
     if morning:
         open(hb_path, 'w').write(today)
     if os.environ.get('HEARTBEAT') == '1' or morning:
-        S.notify('Σαρωτής trade1/2/3: λειτουργεί', summary, prio=3, tags=['white_check_mark'])
+        left = EV.days_left(now)
+        warn = f'\nΠΡΟΣΟΧΗ: το ημερολόγιο γεγονότων τελειώνει σε {left} μέρες, θέλει ανανέωση.' if left < 45 else ''
+        S.notify('Σαρωτής trade1/2/3: λειτουργεί', summary + warn, prio=3, tags=['white_check_mark'])
     if len(an) < 0.5 * len(syms):
         S.notify('Σαρωτής: πρόβλημα δεδομένων',
                  f'Μόνο {len(an)}/{len(syms)} σύμβολα κατέβηκαν. Μάλλον μπλοκάρισμα Yahoo.', prio=3,
