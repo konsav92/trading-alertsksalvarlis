@@ -79,8 +79,56 @@ def daily(sym):
     return {'bars': bars, 'cur': cur} if len(bars) >= 60 else None
 
 
+def cur_of(sym):
+    for suf, c in (('.T', 'JPY'), ('.L', 'GBp'), ('.SW', 'CHF'), ('.CO', 'DKK'), ('.DE', 'EUR'),
+                   ('.PA', 'EUR'), ('.AS', 'EUR'), ('.MI', 'EUR'), ('.MC', 'EUR')):
+        if sym.endswith(suf):
+            return c
+    return 'USD'
+
+
+def download_all(syms):
+    """Μαζική λήψη ημερήσιων με yfinance (χειρίζεται cookies/crumb του Yahoo)."""
+    import yfinance as yf
+    out = {}
+    for k in range(0, len(syms), 150):
+        chunk = syms[k:k + 150]
+        try:
+            df = yf.download(chunk, period='1y', interval='1d', group_by='ticker', threads=True,
+                             progress=False, auto_adjust=False)
+        except Exception as e:
+            print('download error', e)
+            continue
+        for s in chunk:
+            try:
+                d = df[s] if len(chunk) > 1 else df
+                d = d.dropna(subset=['Close', 'High', 'Low'])
+                bars = [{'t': idx.date(), 'h': float(r['High']), 'l': float(r['Low']),
+                         'c': float(r['Close']), 'v': float(r['Volume'] or 0)}
+                        for idx, r in d.iterrows()]
+                if len(bars) >= 60:
+                    out[s] = {'bars': bars, 'cur': cur_of(s)}
+            except Exception:
+                continue
+    return out
+
+
 def screeners():
     out = []
+    try:
+        import yfinance as yf
+        for sid in ('day_gainers', 'day_losers', 'most_actives'):
+            try:
+                r = yf.screen(sid, count=100)
+                for x in r.get('quotes', []):
+                    p, v = x.get('regularMarketPrice') or 0, x.get('regularMarketVolume') or 0
+                    if p > 5 and p * v > 1e8:
+                        out.append(x['symbol'])
+            except Exception as e:
+                print('screener', sid, e)
+        return out
+    except Exception:
+        pass
     for sid in ('day_gainers', 'day_losers', 'most_actives'):
         j = get_json('https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved'
                      f'?scrIds={sid}&count=100')
@@ -256,7 +304,7 @@ def session_fraction(cls, last_ts):
         return None  # FX: χωρίς όγκο
     tz = ZoneInfo(s[0])
     now = NOW.astimezone(tz)
-    bar_day = dt.datetime.fromtimestamp(last_ts, tz).date()
+    bar_day = last_ts if isinstance(last_ts, dt.date) else dt.datetime.fromtimestamp(last_ts, tz).date()
     if bar_day != now.date():
         return 1.0
     o = now.replace(hour=s[1][0], minute=s[1][1], second=0, microsecond=0)
@@ -395,8 +443,10 @@ def main():
         syms += screeners()
     syms = list(dict.fromkeys(syms))
 
+    data = download_all(syms)
+
     def work(s):
-        d = daily(s)
+        d = data.get(s)
         if not d:
             return s, None
         try:
@@ -405,8 +455,7 @@ def main():
             print('analyse error', s, e)
             return s, None
 
-    with ThreadPoolExecutor(16) as ex:
-        res = list(ex.map(work, syms))
+    res = [work(s) for s in syms]
     ok = [(s, r) for s, r in res if r]
     fails = [s for s, r in res if not r]
     earn = load_earnings() if scope != 'crypto' else None
