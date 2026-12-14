@@ -1,2 +1,2 @@
-14/12 03:47 | crypto | σύμβολα 31, ΟΚ 31, αποτυχίες 0 | intraday 1 | σήματα 0, νέα: trade1 0, trade2 0, trade3 0
-
+14/12 13:48 | all | σύμβολα 793, ΟΚ 785, αποτυχίες 8 | intraday 0 | σήματα 84, νέα: trade1 54, trade2 0, trade3 30
+FAILS: EA WBD MMC BK ROKU ROG.SW LYCA ANT
