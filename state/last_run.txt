@@ -1,2 +1,2 @@
-15/12 10:58 | all | σύμβολα 765, ΟΚ 756, αποτυχίες 9 | intraday 8 | σήματα 60, νέα: trade1 46, trade2 1, trade3 13
-FAILS: EA WBD MMC BK ROKU ROG.SW MSGR SMDS ANT
+16/12 06:09 | all | σύμβολα 776, ΟΚ 769, αποτυχίες 7 | intraday 1 | σήματα 52, νέα: trade1 41, trade2 0, trade3 11
+FAILS: EA WBD MMC BK ROKU ROG.SW ANT
