@@ -417,5 +417,9 @@
 "2026-12-17|trade3|8316.T|short": "B",
 "2026-12-17|trade1|7267.T|short": "B",
 "2026-12-17|trade1|7203.T|short": "B",
-"2026-12-17|trade1|5108.T|short": "B"
+"2026-12-17|trade1|5108.T|short": "B",
+"2026-12-17|trade3|7741.T|long": "A",
+"2026-12-17|trade2|^GDAXI|long": "A",
+"2026-12-17|trade3|8802.T|long": "B",
+"2026-12-17|trade2|GC=F|long": "B"
 }
