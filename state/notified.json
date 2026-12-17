@@ -380,7 +380,7 @@
 "2026-12-17|trade3|USDJPY=X|long": "B",
 "2026-12-17|trade1|SLS|short": "B",
 "2026-12-17|trade3|P|long": "B",
-"2026-12-17|trade1|CLS|long": "B",
+"2026-12-17|trade1|CLS|long": "A",
 "2026-12-17|trade1|TXG|long": "B",
 "2026-12-17|trade1|AMD|long": "B",
 "2026-12-17|trade1|MTSI|long": "B",
@@ -405,5 +405,17 @@
 "2026-12-17|trade3|NVO|short": "B",
 "2026-12-17|trade1|8001.T|short": "B",
 "2026-12-17|trade1|AZN|short": "B",
-"2026-12-17|trade1|MCK|short": "B"
+"2026-12-17|trade1|MCK|short": "B",
+"2026-12-17|trade1|9984.T|long": "A",
+"2026-12-17|trade1|6976.T|long": "A",
+"2026-12-17|trade1|6506.T|long": "A",
+"2026-12-17|trade1|7269.T|short": "A",
+"2026-12-17|trade3|^HSI|short": "B",
+"2026-12-17|trade3|6920.T|long": "B",
+"2026-12-17|trade3|NZDUSD=X|short": "B",
+"2026-12-17|trade3|AUDJPY=X|short": "B",
+"2026-12-17|trade3|8316.T|short": "B",
+"2026-12-17|trade1|7267.T|short": "B",
+"2026-12-17|trade1|7203.T|short": "B",
+"2026-12-17|trade1|5108.T|short": "B"
 }
