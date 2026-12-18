@@ -546,5 +546,13 @@
 "2026-12-18|trade1|KEYS|long": "B",
 "2026-12-18|trade1|ZTS|short": "B",
 "2026-12-18|trade1|EURGBP=X|long": "B",
-"2026-12-18|trade1|8801.T|long": "B"
+"2026-12-18|trade1|8801.T|long": "B",
+"2026-12-18|trade3|BZ=F|short": "A",
+"2026-12-18|trade3|4568.T|long": "A",
+"2026-12-18|trade3|DTE.DE|long": "A",
+"2026-12-18|trade1|BZ=F|short": "A",
+"2026-12-18|trade1|4568.T|long": "A",
+"2026-12-18|trade2|GBPUSD=X|short": "A",
+"2026-12-18|trade2|EURUSD=X|short": "A",
+"2026-12-18|trade1|CRDO|long": "B"
 }
