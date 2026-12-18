@@ -533,5 +533,18 @@
 "2026-12-18|trade1|5108.T|short": "B",
 "2026-12-18|trade1|PLD|long": "B",
 "2026-12-18|trade1|ALV.DE|short": "B",
-"2026-12-18|trade1|NESN.SW|short": "B"
+"2026-12-18|trade1|NESN.SW|short": "B",
+"2026-12-18|trade3|AUDUSD=X|short": "A",
+"2026-12-18|trade1|6920.T|long": "A",
+"2026-12-18|trade1|QXO|short": "A",
+"2026-12-18|trade1|6954.T|long": "A",
+"2026-12-18|trade1|7011.T|long": "A",
+"2026-12-18|trade3|6920.T|long": "B",
+"2026-12-18|trade3|USDCHF=X|long": "B",
+"2026-12-18|trade3|9432.T|long": "B",
+"2026-12-18|trade1|MTSI|long": "B",
+"2026-12-18|trade1|KEYS|long": "B",
+"2026-12-18|trade1|ZTS|short": "B",
+"2026-12-18|trade1|EURGBP=X|long": "B",
+"2026-12-18|trade1|8801.T|long": "B"
 }
