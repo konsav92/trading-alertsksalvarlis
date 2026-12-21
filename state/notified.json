@@ -721,7 +721,7 @@
 "2026-12-21|trade3|VZ|long": "B",
 "2026-12-21|trade3|CMCSA|long": "B",
 "2026-12-21|trade3|DTE.DE|long": "B",
-"2026-12-21|trade1|NQ=F|long": "B",
+"2026-12-21|trade1|NQ=F|long": "A",
 "2026-12-21|trade1|RGTI|long": "B",
 "2026-12-21|trade1|IONQ|long": "B",
 "2026-12-21|trade1|TWST|long": "B",
@@ -744,5 +744,13 @@
 "2026-12-21|trade1|QQQ|long": "B",
 "2026-12-21|trade1|VZ|long": "B",
 "2026-12-21|trade1|AMT|long": "B",
-"2026-12-21|trade1|9432.T|long": "B"
+"2026-12-21|trade1|9432.T|long": "B",
+"2026-12-21|trade3|5401.T|long": "B",
+"2026-12-21|trade1|BZ=F|short": "B",
+"2026-12-21|trade2|GBPUSD=X|long": "B",
+"2026-12-21|trade1|6506.T|long": "B",
+"2026-12-21|trade2|EURUSD=X|long": "B",
+"2026-12-21|trade2|USDJPY=X|short": "B",
+"2026-12-21|trade1|AIR.PA|long": "B",
+"2026-12-21|trade1|SU.PA|long": "B"
 }
