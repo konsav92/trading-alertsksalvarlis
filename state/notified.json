@@ -906,5 +906,16 @@
 "2026-12-23|trade1|9104.T|long": "A",
 "2026-12-23|trade3|4543.T|long": "A",
 "2026-12-23|trade3|9434.T|long": "B",
-"2026-12-23|trade1|3382.T|long": "B"
+"2026-12-23|trade1|3382.T|long": "B",
+"2026-12-23|trade3|7013.T|long": "A",
+"2026-12-23|trade1|7013.T|long": "A",
+"2026-12-23|trade3|1801.T|long": "B",
+"2026-12-23|trade3|7267.T|long": "B",
+"2026-12-23|trade3|4568.T|long": "B",
+"2026-12-23|trade2|ASTS|short": "B",
+"2026-12-23|trade2|OKLO|short": "B",
+"2026-12-23|trade1|6503.T|long": "B",
+"2026-12-23|trade1|4568.T|long": "B",
+"2026-12-23|trade1|7203.T|long": "B",
+"2026-12-23|trade1|9020.T|long": "B"
 }
