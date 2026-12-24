@@ -505,7 +505,7 @@ key,time_athens,routine,grade,side,symbol,status,r,exit,bars
 2026-12-18 01:19|trade1|MTD|short,2026-12-18 01:19,trade1,B,short,MTD,open,,,3
 2026-12-18 01:19|trade1|MU|long,2026-12-18 01:19,trade1,A,long,MU,open,,,3
 2026-12-18 01:19|trade1|MXL|long,2026-12-18 01:19,trade1,A,long,MXL,open,,,0
-2026-12-18 01:19|trade1|NESN.ZU|short,2026-12-18 01:19,trade1,B,short,NESN.ZU,open,,,2
+2026-12-18 01:19|trade1|NESN.ZU|short,2026-12-18 01:19,trade1,B,short,NESN.ZU,open,,,3
 2026-12-18 01:19|trade1|NTAP|long,2026-12-18 01:19,trade1,A,long,NTAP,unfilled,0.00,,0
 2026-12-18 01:19|trade1|ORCL|long,2026-12-18 01:19,trade1,A,long,ORCL,open,,,3
 2026-12-18 01:19|trade1|PLD|long,2026-12-18 01:19,trade1,B,long,PLD,open,,,3
@@ -590,7 +590,7 @@ key,time_athens,routine,grade,side,symbol,status,r,exit,bars
 2026-12-18 21:51|trade1|CORZ|long,2026-12-18 21:51,trade1,B,long,CORZ,closed,-1.32,SL,2
 2026-12-18 21:51|trade1|CVNA|long,2026-12-18 21:51,trade1,B,long,CVNA,open,,,3
 2026-12-18 21:51|trade1|IFX.DE|long,2026-12-18 21:51,trade1,A,long,IFX.DE,open,,,2
-2026-12-18 21:51|trade1|NSDQ100|long,2026-12-18 21:51,trade1,B,long,NSDQ100,open,,,3
+2026-12-18 21:51|trade1|NSDQ100|long,2026-12-18 21:51,trade1,B,long,NSDQ100,open,,,4
 2026-12-18 21:51|trade1|SSNC|long,2026-12-18 21:51,trade1,B,long,SSNC,open,,,0
 2026-12-18 21:51|trade1|VZ|long,2026-12-18 21:51,trade1,B,long,VZ,open,,,3
 2026-12-18 21:51|trade3|BMY|short,2026-12-18 21:51,trade3,A,short,BMY,open,,,3
@@ -621,7 +621,7 @@ key,time_athens,routine,grade,side,symbol,status,r,exit,bars
 2026-12-19 01:11|trade1|LULU|short,2026-12-19 01:11,trade1,A,short,LULU,open,,,3
 2026-12-19 01:11|trade1|NFLX|long,2026-12-19 01:11,trade1,A,long,NFLX,open,,,3
 2026-12-19 01:11|trade1|NKE|short,2026-12-19 01:11,trade1,B,short,NKE,open,,,1
-2026-12-19 01:11|trade1|NSDQ100|long,2026-12-19 01:11,trade1,B,long,NSDQ100,open,,,3
+2026-12-19 01:11|trade1|NSDQ100|long,2026-12-19 01:11,trade1,B,long,NSDQ100,open,,,4
 2026-12-19 01:11|trade1|NVO|short,2026-12-19 01:11,trade1,A,short,NVO,unfilled,0.00,,0
 2026-12-19 01:11|trade1|PANW|long,2026-12-19 01:11,trade1,B,long,PANW,open,,,3
 2026-12-19 01:11|trade1|PL|long,2026-12-19 01:11,trade1,A,long,PL,open,,,1
@@ -727,7 +727,7 @@ key,time_athens,routine,grade,side,symbol,status,r,exit,bars
 2026-12-21 05:23|trade1|LULU|short,2026-12-21 05:23,trade1,A,short,LULU,open,,,2
 2026-12-21 05:23|trade1|NFLX|long,2026-12-21 05:23,trade1,A,long,NFLX,open,,,2
 2026-12-21 05:23|trade1|NKE|short,2026-12-21 05:23,trade1,B,short,NKE,open,,,1
-2026-12-21 05:23|trade1|NSDQ100|long,2026-12-21 05:23,trade1,B,long,NSDQ100,open,,,2
+2026-12-21 05:23|trade1|NSDQ100|long,2026-12-21 05:23,trade1,B,long,NSDQ100,open,,,3
 2026-12-21 05:23|trade1|NVO|short,2026-12-21 05:23,trade1,A,short,NVO,open,,,0
 2026-12-21 05:23|trade1|PANW|long,2026-12-21 05:23,trade1,B,long,PANW,open,,,2
 2026-12-21 05:23|trade1|PL|long,2026-12-21 05:23,trade1,A,long,PL,open,,,0
@@ -757,7 +757,7 @@ key,time_athens,routine,grade,side,symbol,status,r,exit,bars
 2026-12-21 12:57|trade1|6506.T|long,2026-12-21 12:57,trade1,B,long,6506.T,unfilled,0.00,,0
 2026-12-21 12:57|trade1|AIR.PA|long,2026-12-21 12:57,trade1,B,long,AIR.PA,open,,,1
 2026-12-21 12:57|trade1|EuroOIL|short,2026-12-21 12:57,trade1,B,short,EuroOIL,closed,-0.87,SL,1
-2026-12-21 12:57|trade1|NSDQ100|long,2026-12-21 12:57,trade1,A,long,NSDQ100,open,,,2
+2026-12-21 12:57|trade1|NSDQ100|long,2026-12-21 12:57,trade1,A,long,NSDQ100,open,,,3
 2026-12-21 12:57|trade1|SU.PA|long,2026-12-21 12:57,trade1,B,long,SU.PA,open,,,1
 2026-12-21 12:57|trade2|EURUSD|long,2026-12-21 12:57,trade2,B,long,EURUSD,closed,0.04,χρόνος 90′,18
 2026-12-21 12:57|trade2|GBPUSD|long,2026-12-21 12:57,trade2,B,long,GBPUSD,closed,0.22,χρόνος 90′,18
@@ -804,7 +804,7 @@ key,time_athens,routine,grade,side,symbol,status,r,exit,bars
 2026-12-22 04:03|trade1|6503.T|long,2026-12-22 04:03,trade1,B,long,6503.T,open,,,2
 2026-12-22 04:03|trade1|7013.T|long,2026-12-22 04:03,trade1,A,long,7013.T,open,,,0
 2026-12-22 04:03|trade1|7203.T|long,2026-12-22 04:03,trade1,B,long,7203.T,open,,,2
-2026-12-22 04:03|trade1|7267.T|long,2026-12-22 04:03,trade1,A,long,7267.T,open,,,2
+2026-12-22 04:03|trade1|7267.T|long,2026-12-22 04:03,trade1,A,long,7267.T,closed,-1.51,SL,2
 2026-12-22 04:03|trade1|8801.T|long,2026-12-22 04:03,trade1,B,long,8801.T,open,,,2
 2026-12-22 04:03|trade1|9020.T|long,2026-12-22 04:03,trade1,B,long,9020.T,open,,,2
 2026-12-22 04:03|trade1|ALAB|long,2026-12-22 04:03,trade1,B,long,ALAB,open,,,0
@@ -830,7 +830,7 @@ key,time_athens,routine,grade,side,symbol,status,r,exit,bars
 2026-12-22 04:03|trade1|LULU|short,2026-12-22 04:03,trade1,A,short,LULU,open,,,1
 2026-12-22 04:03|trade1|NFLX|long,2026-12-22 04:03,trade1,A,long,NFLX,open,,,1
 2026-12-22 04:03|trade1|NKE|short,2026-12-22 04:03,trade1,B,short,NKE,open,,,1
-2026-12-22 04:03|trade1|NSDQ100|long,2026-12-22 04:03,trade1,B,long,NSDQ100,open,,,0
+2026-12-22 04:03|trade1|NSDQ100|long,2026-12-22 04:03,trade1,B,long,NSDQ100,open,,,2
 2026-12-22 04:03|trade1|NVO|short,2026-12-22 04:03,trade1,A,short,NVO,open,,,0
 2026-12-22 04:03|trade1|PANW|long,2026-12-22 04:03,trade1,B,long,PANW,open,,,1
 2026-12-22 04:03|trade1|PL|long,2026-12-22 04:03,trade1,A,long,PL,open,,,0
@@ -975,3 +975,10 @@ key,time_athens,routine,grade,side,symbol,status,r,exit,bars
 2026-12-24 02:54|trade3|BMW.DE|long,2026-12-24 02:54,trade3,B,long,BMW.DE,open,,,0
 2026-12-24 02:54|trade3|GM|long,2026-12-24 02:54,trade3,A,long,GM,open,,,0
 2026-12-24 02:54|trade3|SCHW|long,2026-12-24 02:54,trade3,B,long,SCHW,open,,,0
+2026-12-24 08:52|trade1|5401.T|long,2026-12-24 08:52,trade1,B,long,5401.T,open,,,0
+2026-12-24 08:52|trade1|GER40|long,2026-12-24 08:52,trade1,B,long,GER40,open,,,0
+2026-12-24 08:52|trade1|NATGAS|short,2026-12-24 08:52,trade1,B,short,NATGAS,open,,,0
+2026-12-24 08:52|trade1|PLATINUM|long,2026-12-24 08:52,trade1,A,long,PLATINUM,open,,,0
+2026-12-24 08:52|trade3|5401.T|long,2026-12-24 08:52,trade3,B,long,5401.T,open,,,0
+2026-12-24 08:52|trade3|EuroOIL|short,2026-12-24 08:52,trade3,A,short,EuroOIL,open,,,0
+2026-12-24 08:52|trade3|GER40|long,2026-12-24 08:52,trade3,B,long,GER40,open,,,0

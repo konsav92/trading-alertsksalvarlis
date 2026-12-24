@@ -855,5 +855,12 @@
 "2026-12-24|trade1|MAR|short": "B",
 "2026-12-24|trade1|3382.T|long": "B",
 "2026-12-24|trade1|ALV.DE|long": "B",
-"2026-12-24|trade1|XLRE|long": "B"
+"2026-12-24|trade1|XLRE|long": "B",
+"2026-12-24|trade3|BZ=F|short": "A",
+"2026-12-24|trade1|PL=F|long": "A",
+"2026-12-24|trade3|^GDAXI|long": "B",
+"2026-12-24|trade3|5401.T|long": "B",
+"2026-12-24|trade1|NG=F|short": "B",
+"2026-12-24|trade1|^GDAXI|long": "B",
+"2026-12-24|trade1|5401.T|long": "B"
 }
