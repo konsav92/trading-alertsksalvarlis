@@ -244,11 +244,11 @@ key,time_athens,routine,grade,side,symbol,status,r,exit,bars
 2026-12-15 10:58|trade3|AUDUSD|short,2026-12-15 10:58,trade3,B,short,AUDUSD,open,,,7
 2026-12-15 10:58|trade3|BA|short,2026-12-15 10:58,trade3,B,short,BA,closed,-1.27,SL,5
 2026-12-15 10:58|trade3|BMY|short,2026-12-15 10:58,trade3,B,short,BMY,open,,,6
-2026-12-15 10:58|trade3|DBK.DE|short,2026-12-15 10:58,trade3,A,short,DBK.DE,open,,,5
-2026-12-15 10:58|trade3|DTE.DE|long,2026-12-15 10:58,trade3,A,long,DTE.DE,open,,,5
+2026-12-15 10:58|trade3|DBK.DE|short,2026-12-15 10:58,trade3,A,short,DBK.DE,open,,,6
+2026-12-15 10:58|trade3|DTE.DE|long,2026-12-15 10:58,trade3,A,long,DTE.DE,open,,,6
 2026-12-15 10:58|trade3|FRO|short,2026-12-15 10:58,trade3,B,short,FRO,closed,-0.89,SL,2
 2026-12-15 10:58|trade3|INCY|long,2026-12-15 10:58,trade3,A,long,INCY,open,,,0
-2026-12-15 10:58|trade3|MC.PA|short,2026-12-15 10:58,trade3,A,short,MC.PA,open,,,5
+2026-12-15 10:58|trade3|MC.PA|short,2026-12-15 10:58,trade3,A,short,MC.PA,open,,,7
 2026-12-15 10:58|trade3|USDCAD|long,2026-12-15 10:58,trade3,B,long,USDCAD,open,,,7
 2026-12-15 10:58|trade3|USDCHF|long,2026-12-15 10:58,trade3,B,long,USDCHF,open,,,7
 2026-12-15 10:58|trade3|USDJPY|long,2026-12-15 10:58,trade3,B,long,USDJPY,open,,,7
@@ -285,7 +285,7 @@ key,time_athens,routine,grade,side,symbol,status,r,exit,bars
 2026-12-16 06:09|trade1|PHM|short,2026-12-16 06:09,trade1,B,short,PHM,closed,-0.38,χρόνος,5
 2026-12-16 06:09|trade1|PSA|short,2026-12-16 06:09,trade1,B,short,PSA,closed,-1.03,χρόνος,5
 2026-12-16 06:09|trade1|QCOM|short,2026-12-16 06:09,trade1,B,short,QCOM,unfilled,0.00,,0
-2026-12-16 06:09|trade1|RIO.L|short,2026-12-16 06:09,trade1,A,short,RIO.L,open,,,2
+2026-12-16 06:09|trade1|RIO.L|short,2026-12-16 06:09,trade1,A,short,RIO.L,open,,,4
 2026-12-16 06:09|trade1|RMS.PA|short,2026-12-16 06:09,trade1,B,short,RMS.PA,closed,-0.98,χρόνος,5
 2026-12-16 06:09|trade1|SKYD|long,2026-12-16 06:09,trade1,B,long,SKYD,closed,2.65,TP,2
 2026-12-16 06:09|trade1|SPGI|short,2026-12-16 06:09,trade1,A,short,SPGI,closed,-0.92,SL,2
@@ -298,9 +298,9 @@ key,time_athens,routine,grade,side,symbol,status,r,exit,bars
 2026-12-16 06:09|trade3|BMY|short,2026-12-16 06:09,trade3,B,short,BMY,open,,,5
 2026-12-16 06:09|trade3|FRO|short,2026-12-16 06:09,trade3,B,short,FRO,closed,-0.37,SL,1
 2026-12-16 06:09|trade3|INCY|long,2026-12-16 06:09,trade3,A,long,INCY,open,,,0
-2026-12-16 06:09|trade3|MC.PA|short,2026-12-16 06:09,trade3,A,short,MC.PA,open,,,4
+2026-12-16 06:09|trade3|MC.PA|short,2026-12-16 06:09,trade3,A,short,MC.PA,open,,,6
 2026-12-16 06:09|trade3|OIL|short,2026-12-16 06:09,trade3,B,short,OIL,closed,-0.71,SL,4
-2026-12-16 06:09|trade3|RMS.PA|short,2026-12-16 06:09,trade3,A,short,RMS.PA,open,,,4
+2026-12-16 06:09|trade3|RMS.PA|short,2026-12-16 06:09,trade3,A,short,RMS.PA,open,,,6
 2026-12-16 06:09|trade3|USDCAD|long,2026-12-16 06:09,trade3,B,long,USDCAD,open,,,6
 2026-12-16 06:09|trade3|USDCHF|long,2026-12-16 06:09,trade3,B,long,USDCHF,open,,,6
 2026-12-16 06:09|trade3|USDJPY|long,2026-12-16 06:09,trade3,B,long,USDJPY,open,,,6
@@ -470,7 +470,7 @@ key,time_athens,routine,grade,side,symbol,status,r,exit,bars
 2026-12-17 21:56|trade3|ANET|long,2026-12-17 21:56,trade3,B,long,ANET,open,,,4
 2026-12-17 21:56|trade3|AUDJPY|short,2026-12-17 21:56,trade3,A,short,AUDJPY,open,,,5
 2026-12-17 21:56|trade3|AUDUSD|short,2026-12-17 21:56,trade3,B,short,AUDUSD,open,,,5
-2026-12-17 21:56|trade3|DTE.DE|long,2026-12-17 21:56,trade3,A,long,DTE.DE,open,,,3
+2026-12-17 21:56|trade3|DTE.DE|long,2026-12-17 21:56,trade3,A,long,DTE.DE,open,,,4
 2026-12-17 21:56|trade3|INGA.NV|short,2026-12-17 21:56,trade3,B,short,INGA.NV,closed,-1.36,SL,4
 2026-12-17 21:56|trade3|LLOY.L|short,2026-12-17 21:56,trade3,A,short,LLOY.L,closed,-1.18,SL,4
 2026-12-18 01:19|trade1|5108.T|short,2026-12-18 01:19,trade1,B,short,5108.T,closed,-0.87,SL,2
@@ -560,7 +560,7 @@ key,time_athens,routine,grade,side,symbol,status,r,exit,bars
 2026-12-18 10:40|trade2|EURUSD|short,2026-12-18 10:40,trade2,A,short,EURUSD,closed,-1.15,SL,16
 2026-12-18 10:40|trade2|GBPUSD|short,2026-12-18 10:40,trade2,A,short,GBPUSD,closed,-1.13,SL,14
 2026-12-18 10:40|trade3|4568.T|long,2026-12-18 10:40,trade3,A,long,4568.T,open,,,4
-2026-12-18 10:40|trade3|DTE.DE|long,2026-12-18 10:40,trade3,A,long,DTE.DE,open,,,2
+2026-12-18 10:40|trade3|DTE.DE|long,2026-12-18 10:40,trade3,A,long,DTE.DE,open,,,3
 2026-12-18 10:40|trade3|EuroOIL|short,2026-12-18 10:40,trade3,A,short,EuroOIL,closed,-0.49,SL,2
 2026-12-18 17:20|trade1|AMT|long,2026-12-18 17:20,trade1,B,long,AMT,unfilled,0.00,,0
 2026-12-18 17:20|trade1|CCI|long,2026-12-18 17:20,trade1,A,long,CCI,unfilled,0.00,,0
@@ -579,8 +579,8 @@ key,time_athens,routine,grade,side,symbol,status,r,exit,bars
 2026-12-18 17:20|trade1|RGTI|long,2026-12-18 17:20,trade1,A,long,RGTI,closed,-1.73,SL,2
 2026-12-18 17:20|trade1|T|long,2026-12-18 17:20,trade1,A,long,T,open,,,3
 2026-12-18 17:20|trade3|CMCSA|long,2026-12-18 17:20,trade3,A,long,CMCSA,open,,,3
-2026-12-18 17:20|trade3|HSBA.L|short,2026-12-18 17:20,trade3,B,short,HSBA.L,open,,,2
-2026-12-18 17:20|trade3|MC.PA|short,2026-12-18 17:20,trade3,B,short,MC.PA,open,,,2
+2026-12-18 17:20|trade3|HSBA.L|short,2026-12-18 17:20,trade3,B,short,HSBA.L,open,,,4
+2026-12-18 17:20|trade3|MC.PA|short,2026-12-18 17:20,trade3,B,short,MC.PA,open,,,4
 2026-12-18 17:20|trade3|PFE|short,2026-12-18 17:20,trade3,B,short,PFE,open,,,3
 2026-12-18 17:20|trade3|RBRK|long,2026-12-18 17:20,trade3,A,long,RBRK,open,,,1
 2026-12-18 17:20|trade3|USDJPY|long,2026-12-18 17:20,trade3,B,long,USDJPY,open,,,4
@@ -589,13 +589,13 @@ key,time_athens,routine,grade,side,symbol,status,r,exit,bars
 2026-12-18 21:51|trade1|CDW|long,2026-12-18 21:51,trade1,B,long,CDW,open,,,3
 2026-12-18 21:51|trade1|CORZ|long,2026-12-18 21:51,trade1,B,long,CORZ,closed,-1.32,SL,2
 2026-12-18 21:51|trade1|CVNA|long,2026-12-18 21:51,trade1,B,long,CVNA,open,,,3
-2026-12-18 21:51|trade1|IFX.DE|long,2026-12-18 21:51,trade1,A,long,IFX.DE,open,,,2
+2026-12-18 21:51|trade1|IFX.DE|long,2026-12-18 21:51,trade1,A,long,IFX.DE,open,,,3
 2026-12-18 21:51|trade1|NSDQ100|long,2026-12-18 21:51,trade1,B,long,NSDQ100,open,,,4
 2026-12-18 21:51|trade1|SSNC|long,2026-12-18 21:51,trade1,B,long,SSNC,open,,,0
 2026-12-18 21:51|trade1|VZ|long,2026-12-18 21:51,trade1,B,long,VZ,open,,,3
 2026-12-18 21:51|trade3|BMY|short,2026-12-18 21:51,trade3,A,short,BMY,open,,,3
 2026-12-18 21:51|trade3|EURJPY|short,2026-12-18 21:51,trade3,B,short,EURJPY,open,,,4
-2026-12-18 21:51|trade3|MC.PA|short,2026-12-18 21:51,trade3,A,short,MC.PA,open,,,2
+2026-12-18 21:51|trade3|MC.PA|short,2026-12-18 21:51,trade3,A,short,MC.PA,open,,,4
 2026-12-18 21:51|trade3|RBLX|long,2026-12-18 21:51,trade3,B,long,RBLX,open,,,3
 2026-12-18 21:51|trade3|VZ|long,2026-12-18 21:51,trade3,B,long,VZ,open,,,3
 2026-12-19 01:11|trade1|4568.T|long,2026-12-19 01:11,trade1,A,long,4568.T,open,,,4
@@ -645,7 +645,7 @@ key,time_athens,routine,grade,side,symbol,status,r,exit,bars
 2026-12-19 01:11|trade3|BMY|short,2026-12-19 01:11,trade3,A,short,BMY,open,,,3
 2026-12-19 01:11|trade3|CARR|short,2026-12-19 01:11,trade3,A,short,CARR,open,,,3
 2026-12-19 01:11|trade3|CMCSA|long,2026-12-19 01:11,trade3,B,long,CMCSA,open,,,3
-2026-12-19 01:11|trade3|DTE.DE|long,2026-12-19 01:11,trade3,A,long,DTE.DE,open,,,2
+2026-12-19 01:11|trade3|DTE.DE|long,2026-12-19 01:11,trade3,A,long,DTE.DE,open,,,3
 2026-12-19 01:11|trade3|EURJPY|short,2026-12-19 01:11,trade3,B,short,EURJPY,open,,,4
 2026-12-19 01:11|trade3|GBPJPY|short,2026-12-19 01:11,trade3,B,short,GBPJPY,open,,,4
 2026-12-19 01:11|trade3|INGA.NV|short,2026-12-19 01:11,trade3,B,short,INGA.NV,closed,-0.89,SL,3
@@ -720,7 +720,7 @@ key,time_athens,routine,grade,side,symbol,status,r,exit,bars
 2026-12-21 05:23|trade1|FTNT|long,2026-12-21 05:23,trade1,B,long,FTNT,open,,,2
 2026-12-21 05:23|trade1|GIS|short,2026-12-21 05:23,trade1,B,short,GIS,open,,,0
 2026-12-21 05:23|trade1|HCA|long,2026-12-21 05:23,trade1,A,long,HCA,open,,,0
-2026-12-21 05:23|trade1|IFX.DE|long,2026-12-21 05:23,trade1,A,long,IFX.DE,open,,,1
+2026-12-21 05:23|trade1|IFX.DE|long,2026-12-21 05:23,trade1,A,long,IFX.DE,open,,,2
 2026-12-21 05:23|trade1|IONQ|long,2026-12-21 05:23,trade1,B,long,IONQ,closed,-0.53,SL,1
 2026-12-21 05:23|trade1|KRMN|long,2026-12-21 05:23,trade1,A,long,KRMN,open,,,0
 2026-12-21 05:23|trade1|LLY|short,2026-12-21 05:23,trade1,A,short,LLY,open,,,2
@@ -746,19 +746,19 @@ key,time_athens,routine,grade,side,symbol,status,r,exit,bars
 2026-12-21 05:23|trade3|BMY|short,2026-12-21 05:23,trade3,A,short,BMY,open,,,2
 2026-12-21 05:23|trade3|CARR|short,2026-12-21 05:23,trade3,A,short,CARR,open,,,2
 2026-12-21 05:23|trade3|CMCSA|long,2026-12-21 05:23,trade3,B,long,CMCSA,open,,,2
-2026-12-21 05:23|trade3|DTE.DE|long,2026-12-21 05:23,trade3,B,long,DTE.DE,open,,,1
+2026-12-21 05:23|trade3|DTE.DE|long,2026-12-21 05:23,trade3,B,long,DTE.DE,open,,,2
 2026-12-21 05:23|trade3|EuroOIL|short,2026-12-21 05:23,trade3,A,short,EuroOIL,closed,-0.58,SL,1
 2026-12-21 05:23|trade3|LULU|short,2026-12-21 05:23,trade3,A,short,LULU,open,,,2
-2026-12-21 05:23|trade3|MC.PA|short,2026-12-21 05:23,trade3,A,short,MC.PA,open,,,1
+2026-12-21 05:23|trade3|MC.PA|short,2026-12-21 05:23,trade3,A,short,MC.PA,open,,,3
 2026-12-21 05:23|trade3|RBRK|long,2026-12-21 05:23,trade3,A,long,RBRK,open,,,0
 2026-12-21 05:23|trade3|SIG|short,2026-12-21 05:23,trade3,B,short,SIG,open,,,0
 2026-12-21 05:23|trade3|VZ|long,2026-12-21 05:23,trade3,B,long,VZ,open,,,2
 2026-12-21 05:23|trade3|XENE|long,2026-12-21 05:23,trade3,B,long,XENE,open,,,0
 2026-12-21 12:57|trade1|6506.T|long,2026-12-21 12:57,trade1,B,long,6506.T,unfilled,0.00,,0
-2026-12-21 12:57|trade1|AIR.PA|long,2026-12-21 12:57,trade1,B,long,AIR.PA,open,,,1
+2026-12-21 12:57|trade1|AIR.PA|long,2026-12-21 12:57,trade1,B,long,AIR.PA,open,,,3
 2026-12-21 12:57|trade1|EuroOIL|short,2026-12-21 12:57,trade1,B,short,EuroOIL,closed,-0.87,SL,1
 2026-12-21 12:57|trade1|NSDQ100|long,2026-12-21 12:57,trade1,A,long,NSDQ100,open,,,3
-2026-12-21 12:57|trade1|SU.PA|long,2026-12-21 12:57,trade1,B,long,SU.PA,open,,,1
+2026-12-21 12:57|trade1|SU.PA|long,2026-12-21 12:57,trade1,B,long,SU.PA,open,,,3
 2026-12-21 12:57|trade2|EURUSD|long,2026-12-21 12:57,trade2,B,long,EURUSD,closed,0.04,χρόνος 90′,18
 2026-12-21 12:57|trade2|GBPUSD|long,2026-12-21 12:57,trade2,B,long,GBPUSD,closed,0.22,χρόνος 90′,18
 2026-12-21 12:57|trade2|USDJPY|short,2026-12-21 12:57,trade2,B,short,USDJPY,closed,-0.32,χρόνος 90′,18
@@ -794,7 +794,7 @@ key,time_athens,routine,grade,side,symbol,status,r,exit,bars
 2026-12-21 22:03|trade3|8306.T|short,2026-12-21 22:03,trade3,B,short,8306.T,open,,,3
 2026-12-21 22:03|trade3|8316.T|short,2026-12-21 22:03,trade3,B,short,8316.T,open,,,3
 2026-12-21 22:03|trade3|9432.T|long,2026-12-21 22:03,trade3,B,long,9432.T,open,,,3
-2026-12-21 22:03|trade3|AIR.PA|long,2026-12-21 22:03,trade3,A,long,AIR.PA,open,,,1
+2026-12-21 22:03|trade3|AIR.PA|long,2026-12-21 22:03,trade3,A,long,AIR.PA,open,,,3
 2026-12-21 22:03|trade3|DHR|long,2026-12-21 22:03,trade3,A,long,DHR,open,,,2
 2026-12-21 22:03|trade3|FRO|long,2026-12-21 22:03,trade3,B,long,FRO,open,,,2
 2026-12-21 22:03|trade3|HII|long,2026-12-21 22:03,trade3,B,long,HII,open,,,2
@@ -822,7 +822,7 @@ key,time_athens,routine,grade,side,symbol,status,r,exit,bars
 2026-12-22 04:03|trade1|FTNT|long,2026-12-22 04:03,trade1,B,long,FTNT,open,,,1
 2026-12-22 04:03|trade1|GIS|short,2026-12-22 04:03,trade1,B,short,GIS,open,,,0
 2026-12-22 04:03|trade1|HCA|long,2026-12-22 04:03,trade1,A,long,HCA,open,,,0
-2026-12-22 04:03|trade1|IFX.DE|long,2026-12-22 04:03,trade1,A,long,IFX.DE,open,,,0
+2026-12-22 04:03|trade1|IFX.DE|long,2026-12-22 04:03,trade1,A,long,IFX.DE,open,,,1
 2026-12-22 04:03|trade1|INGM|long,2026-12-22 04:03,trade1,A,long,INGM,open,,,0
 2026-12-22 04:03|trade1|IONQ|long,2026-12-22 04:03,trade1,B,long,IONQ,unfilled,0.00,,0
 2026-12-22 04:03|trade1|KRMN|long,2026-12-22 04:03,trade1,A,long,KRMN,open,,,0
@@ -850,13 +850,13 @@ key,time_athens,routine,grade,side,symbol,status,r,exit,bars
 2026-12-22 04:03|trade3|BMY|short,2026-12-22 04:03,trade3,A,short,BMY,open,,,1
 2026-12-22 04:03|trade3|CARR|short,2026-12-22 04:03,trade3,A,short,CARR,open,,,1
 2026-12-22 04:03|trade3|CMCSA|long,2026-12-22 04:03,trade3,B,long,CMCSA,open,,,1
-2026-12-22 04:03|trade3|DTE.DE|long,2026-12-22 04:03,trade3,B,long,DTE.DE,open,,,0
+2026-12-22 04:03|trade3|DTE.DE|long,2026-12-22 04:03,trade3,B,long,DTE.DE,open,,,1
 2026-12-22 04:03|trade3|LULU|short,2026-12-22 04:03,trade3,A,short,LULU,open,,,1
-2026-12-22 04:03|trade3|MC.PA|short,2026-12-22 04:03,trade3,A,short,MC.PA,open,,,0
+2026-12-22 04:03|trade3|MC.PA|short,2026-12-22 04:03,trade3,A,short,MC.PA,open,,,2
 2026-12-22 04:03|trade3|RBRK|long,2026-12-22 04:03,trade3,A,long,RBRK,open,,,0
 2026-12-22 04:03|trade3|VZ|long,2026-12-22 04:03,trade3,B,long,VZ,open,,,1
 2026-12-22 10:44|trade1|4568.T|long,2026-12-22 10:44,trade1,B,long,4568.T,open,,,2
-2026-12-22 10:44|trade1|ALV.DE|long,2026-12-22 10:44,trade1,B,long,ALV.DE,open,,,0
+2026-12-22 10:44|trade1|ALV.DE|long,2026-12-22 10:44,trade1,B,long,ALV.DE,open,,,1
 2026-12-22 10:44|trade1|AMZN|long,2026-12-22 10:44,trade1,B,long,AMZN,open,,,1
 2026-12-22 10:44|trade1|ASTS|long,2026-12-22 10:44,trade1,B,long,ASTS,open,,,1
 2026-12-22 10:44|trade1|BMW.DE|long,2026-12-22 10:44,trade1,A,long,BMW.DE,open,,,0
@@ -879,7 +879,7 @@ key,time_athens,routine,grade,side,symbol,status,r,exit,bars
 2026-12-22 10:44|trade1|LHX|long,2026-12-22 10:44,trade1,B,long,LHX,open,,,0
 2026-12-22 10:44|trade1|MAIR|long,2026-12-22 10:44,trade1,B,long,MAIR,open,,,0
 2026-12-22 10:44|trade1|MKC|short,2026-12-22 10:44,trade1,A,short,MKC,open,,,0
-2026-12-22 10:44|trade1|NEAR|short,2026-12-22 10:44,trade1,B,short,NEAR,open,,,1
+2026-12-22 10:44|trade1|NEAR|short,2026-12-22 10:44,trade1,B,short,NEAR,open,,,2
 2026-12-22 10:44|trade1|NET|long,2026-12-22 10:44,trade1,B,long,NET,open,,,1
 2026-12-22 10:44|trade1|NYT|long,2026-12-22 10:44,trade1,B,long,NYT,open,,,0
 2026-12-22 10:44|trade1|ONDS|long,2026-12-22 10:44,trade1,B,long,ONDS,open,,,0
@@ -888,12 +888,12 @@ key,time_athens,routine,grade,side,symbol,status,r,exit,bars
 2026-12-22 10:44|trade1|SHOP|long,2026-12-22 10:44,trade1,A,long,SHOP,open,,,1
 2026-12-22 10:44|trade1|SPXC|long,2026-12-22 10:44,trade1,B,long,SPXC,open,,,0
 2026-12-22 10:44|trade1|TMO|long,2026-12-22 10:44,trade1,B,long,TMO,open,,,1
-2026-12-22 10:44|trade1|UCG.MI|long,2026-12-22 10:44,trade1,B,long,UCG.MI,open,,,0
+2026-12-22 10:44|trade1|UCG.MI|long,2026-12-22 10:44,trade1,B,long,UCG.MI,open,,,1
 2026-12-22 10:44|trade1|VSEC|long,2026-12-22 10:44,trade1,B,long,VSEC,open,,,0
 2026-12-22 10:44|trade1|XLK|long,2026-12-22 10:44,trade1,B,long,XLK,open,,,1
 2026-12-22 10:44|trade1|XPEV|long,2026-12-22 10:44,trade1,B,long,XPEV,open,,,0
 2026-12-22 10:44|trade3|4568.T|long,2026-12-22 10:44,trade3,A,long,4568.T,open,,,2
-2026-12-22 10:44|trade3|BMW.DE|long,2026-12-22 10:44,trade3,B,long,BMW.DE,open,,,0
+2026-12-22 10:44|trade3|BMW.DE|long,2026-12-22 10:44,trade3,B,long,BMW.DE,open,,,1
 2026-12-22 10:44|trade3|DHR|long,2026-12-22 10:44,trade3,B,long,DHR,open,,,1
 2026-12-22 10:44|trade3|FRO|long,2026-12-22 10:44,trade3,B,long,FRO,open,,,1
 2026-12-22 10:44|trade3|GM|long,2026-12-22 10:44,trade3,B,long,GM,open,,,1
@@ -982,3 +982,7 @@ key,time_athens,routine,grade,side,symbol,status,r,exit,bars
 2026-12-24 08:52|trade3|5401.T|long,2026-12-24 08:52,trade3,B,long,5401.T,open,,,0
 2026-12-24 08:52|trade3|EuroOIL|short,2026-12-24 08:52,trade3,A,short,EuroOIL,open,,,0
 2026-12-24 08:52|trade3|GER40|long,2026-12-24 08:52,trade3,B,long,GER40,open,,,0
+2026-12-24 16:28|trade1|EuroOIL|short,2026-12-24 16:28,trade1,B,short,EuroOIL,open,,,0
+2026-12-24 16:28|trade1|ITX.MC|long,2026-12-24 16:28,trade1,B,long,ITX.MC,open,,,0
+2026-12-24 16:28|trade1|NATGAS|short,2026-12-24 16:28,trade1,A,short,NATGAS,open,,,0
+2026-12-24 16:28|trade1|USDCAD|short,2026-12-24 16:28,trade1,B,short,USDCAD,open,,,0

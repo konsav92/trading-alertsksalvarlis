@@ -860,7 +860,10 @@
 "2026-12-24|trade1|PL=F|long": "A",
 "2026-12-24|trade3|^GDAXI|long": "B",
 "2026-12-24|trade3|5401.T|long": "B",
-"2026-12-24|trade1|NG=F|short": "B",
+"2026-12-24|trade1|NG=F|short": "A",
 "2026-12-24|trade1|^GDAXI|long": "B",
-"2026-12-24|trade1|5401.T|long": "B"
+"2026-12-24|trade1|5401.T|long": "B",
+"2026-12-24|trade1|BZ=F|short": "B",
+"2026-12-24|trade1|USDCAD=X|short": "B",
+"2026-12-24|trade1|ITX.MC|long": "B"
 }
