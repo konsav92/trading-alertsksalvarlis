@@ -879,7 +879,7 @@ key,time_athens,routine,grade,side,symbol,status,r,exit,bars
 2026-12-22 10:44|trade1|LHX|long,2026-12-22 10:44,trade1,B,long,LHX,open,,,0
 2026-12-22 10:44|trade1|MAIR|long,2026-12-22 10:44,trade1,B,long,MAIR,open,,,0
 2026-12-22 10:44|trade1|MKC|short,2026-12-22 10:44,trade1,A,short,MKC,open,,,0
-2026-12-22 10:44|trade1|NEAR|short,2026-12-22 10:44,trade1,B,short,NEAR,open,,,3
+2026-12-22 10:44|trade1|NEAR|short,2026-12-22 10:44,trade1,B,short,NEAR,open,,,4
 2026-12-22 10:44|trade1|NET|long,2026-12-22 10:44,trade1,B,long,NET,open,,,2
 2026-12-22 10:44|trade1|NYT|long,2026-12-22 10:44,trade1,B,long,NYT,open,,,0
 2026-12-22 10:44|trade1|ONDS|long,2026-12-22 10:44,trade1,B,long,ONDS,open,,,2
