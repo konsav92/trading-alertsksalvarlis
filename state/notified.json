@@ -677,5 +677,6 @@
 "2026-12-28|trade1|ICE|long": "B",
 "2026-12-28|trade1|ITX.MC|long": "B",
 "2026-12-28|trade1|XLV|long": "B",
-"2026-12-28|trade1|XLRE|long": "B"
+"2026-12-28|trade1|XLRE|long": "B",
+"2026-12-28|trade1|^STOXX50E|long": "B"
 }
