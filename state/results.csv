@@ -1116,4 +1116,4 @@ key,time_athens,routine,grade,side,symbol,status,r,exit,bars
 2026-12-26 01:23|trade3|PCG|long,2026-12-26 01:23,trade3,B,long,PCG,open,,,0
 2026-12-26 01:23|trade3|PEP|long,2026-12-26 01:23,trade3,B,long,PEP,open,,,0
 2026-12-26 01:23|trade3|TMO|long,2026-12-26 01:23,trade3,B,long,TMO,open,,,0
-2026-12-27 20:50|trade1|UNI|long,2026-12-27 20:50,trade1,B,long,UNI,open,,,0
+2026-12-27 20:50|trade1|UNI|long,2026-12-27 20:50,trade1,B,long,UNI,open,,,1
