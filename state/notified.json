@@ -587,5 +587,11 @@
 "2026-12-29|trade1|6762.T|long": "B",
 "2026-12-29|trade1|7974.T|long": "B",
 "2026-12-29|trade1|8802.T|long": "B",
-"2026-12-29|trade1|6758.T|long": "B"
+"2026-12-29|trade1|6758.T|long": "B",
+"2026-12-29|trade3|BNP.PA|long": "B",
+"2026-12-29|trade1|BZ=F|short": "B",
+"2026-12-29|trade1|PL=F|long": "B",
+"2026-12-29|trade2|EURUSD=X|short": "B",
+"2026-12-29|trade1|8053.T|long": "B",
+"2026-12-29|trade1|UCG.MI|long": "B"
 }
