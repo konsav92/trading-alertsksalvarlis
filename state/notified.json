@@ -649,5 +649,9 @@
 "2026-12-31|trade1|6301.T|long": "B",
 "2026-12-31|trade1|SPG|short": "B",
 "2026-12-31|trade1|9433.T|long": "B",
-"2026-12-31|trade1|UL|short": "B"
+"2026-12-31|trade1|UL|short": "B",
+"2026-12-31|trade3|SHEL.L|long": "B",
+"2026-12-31|trade1|UCG.MI|long": "B",
+"2026-12-31|trade1|INJ-USD|long": "B",
+"2026-12-31|trade1|ETH-USD|long": "B"
 }
