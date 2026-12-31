@@ -653,5 +653,6 @@
 "2026-12-31|trade3|SHEL.L|long": "B",
 "2026-12-31|trade1|UCG.MI|long": "B",
 "2026-12-31|trade1|INJ-USD|long": "B",
-"2026-12-31|trade1|ETH-USD|long": "B"
+"2026-12-31|trade1|ETH-USD|long": "B",
+"2026-12-31|trade1|BP.L|long": "B"
 }
