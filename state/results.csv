@@ -1354,7 +1354,7 @@ key,time_athens,routine,grade,side,symbol,status,r,exit,bars
 2026-12-31 00:21|trade3|USDJPY|long,2026-12-31 00:21,trade3,A,long,USDJPY,open,,,0
 2026-12-31 00:21|trade3|USO|short,2026-12-31 00:21,trade3,A,short,USO,open,,,0
 2026-12-31 04:51|trade1|ETH|long,2026-12-31 04:51,trade1,B,long,ETH,unfilled,0.00,,0
-2026-12-31 04:51|trade1|INJ|long,2026-12-31 04:51,trade1,B,long,INJ,open,,,1
+2026-12-31 04:51|trade1|INJ|long,2026-12-31 04:51,trade1,B,long,INJ,closed,-1.31,SL,2
 2026-12-31 04:51|trade1|UCG.MI|long,2026-12-31 04:51,trade1,B,long,UCG.MI,open,,,0
 2026-12-31 04:51|trade3|SHEL.L|long,2026-12-31 04:51,trade3,B,long,SHEL.L,open,,,0
 2026-12-31 11:54|trade1|BP.L|long,2026-12-31 11:54,trade1,B,long,BP.L,open,,,0
